@@ -65,7 +65,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .terr header p{color:var(--mute);margin:10px 0 0;max-width:52ch}
 .stage{position:relative;margin:14px 0 0;overflow:hidden;width:100%}
 .map{position:relative;height:calc(100svh - 72px);min-height:560px;max-height:1100px;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.stage.open .map{transform:translateX(calc(-1 * min(270px,23vw)))}
 
 .map canvas,.map svg{position:absolute;inset:0;display:block;width:100%;height:100%}
 .irp{fill:none;stroke:var(--ink);stroke-opacity:.55;stroke-width:1.1;vector-effect:non-scaling-stroke}
@@ -80,6 +79,57 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .place:hover text,.place:focus-visible text,.place.on text{opacity:1}
 .place.on .dot{fill:var(--accent)}.place.on .ring{stroke:var(--accent);stroke-opacity:1}
 .place:focus,.home:focus{outline:none}
+.rv{--accent:#ffe0b0;position:fixed;inset:0;z-index:60;color:#fbf3ea;clip-path:circle(0px at var(--x) var(--y));transition:clip-path .95s cubic-bezier(.75,0,.2,1);background:#3c1d1c}
+.rv.on{clip-path:circle(var(--R) at var(--x) var(--y))}
+.rv .img{position:absolute;inset:0;background:var(--img) var(--pos,50% 50%)/cover no-repeat;transform:scale(1.14);transition:transform 7s cubic-bezier(.2,.6,.2,1)}
+.rv.on .img{transform:scale(1)}
+.rv .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(52,22,22,.9) 0%,rgba(52,22,22,.7) 34%,rgba(52,22,22,.15) 68%,rgba(52,22,22,0) 100%),linear-gradient(0deg,rgba(40,16,16,.55) 0%,rgba(40,16,16,0) 40%)}
+.rv .num{position:absolute;left:clamp(22px,6vw,110px);top:clamp(26px,6vh,64px);font:italic 400 clamp(18px,1.6vw,24px) Cormorant,serif;letter-spacing:.06em;opacity:.85}
+.rv .num b{font:italic 400 clamp(44px,5vw,78px)/1 Cormorant,serif;margin-right:8px;color:var(--accent)}
+.rv .txt{position:absolute;left:clamp(22px,6vw,110px);bottom:clamp(36px,9vh,100px);width:min(640px,46vw);max-height:calc(100svh - 190px);overflow:auto;scrollbar-width:none}
+.rv .txt>*{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.on .txt>*{opacity:1;transform:none}
+.rv.on .txt>:nth-child(1){transition-delay:.45s}.rv.on .txt>:nth-child(2){transition-delay:.53s}.rv.on .txt>:nth-child(3){transition-delay:.61s}.rv.on .txt>:nth-child(4){transition-delay:.69s}.rv.on .txt>:nth-child(5){transition-delay:.77s}
+.rv .k{font:italic 22px Cormorant,serif;color:var(--accent);margin:0}
+.rv h2{font-family:Cormorant,Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(52px,6.4vw,110px);line-height:.95;letter-spacing:-.01em;margin:4px 0 14px;text-wrap:balance}
+.rv .m{font-size:14px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin:0 0 26px}
+.rv .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.6vw,40px);border-top:1px solid rgba(251,243,234,.3);padding-top:20px}
+.rv h3{font:500 11.5px Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.rv p{margin:0;font-size:16px;line-height:1.65;max-width:none}
+.rv .go{display:inline-block;margin-top:24px;color:#fbf3ea;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;font-size:15px}
+.rv .ctl{position:absolute;right:clamp(18px,4vw,64px);bottom:clamp(30px,7vh,80px);display:flex;align-items:center;gap:12px;opacity:0;transition:opacity .6s .8s}
+.rv.on .ctl,.rv.on .x{opacity:1}
+.rv .ctl button,.rv .x{width:54px;height:54px;border-radius:50%;border:1px solid rgba(251,243,234,.55);background:rgba(52,22,22,.25);backdrop-filter:blur(6px);color:#fbf3ea;font:300 22px/1 Jost,sans-serif;cursor:pointer;transition:background .25s,transform .25s}
+.rv .ctl button:hover,.rv .x:hover{background:rgba(251,243,234,.95);color:#5a3230;transform:scale(1.06)}
+.rv .x{position:absolute;right:clamp(18px,4vw,64px);top:clamp(22px,5vh,56px);font-size:30px;opacity:0;transition:opacity .6s .6s,background .25s,transform .25s}
+.rv .mwrap{position:relative}
+.rv .mlab{position:absolute;left:50%;bottom:100%;transform:translate(-50%,8px);white-space:nowrap;font:italic 19px Cormorant,serif;background:rgba(52,22,22,.7);border:1px solid rgba(251,243,234,.35);padding:4px 14px;border-radius:20px;margin:0 0 8px;opacity:0;transition:opacity .5s 1.3s,transform .5s 1.3s,background .2s;pointer-events:none}
+.rv.on .mlab.v{opacity:1;transform:translate(-50%,0)}
+.rv .mlab.nm{background:#fbf3ea;color:#5a3230;transition-delay:0s}
+.rv.on:not(.seen) .mp:not(.cur) .d{animation:wave 5s ease-out calc(1.6s + var(--n)*.09s) infinite;transform-box:fill-box;transform-origin:center}
+@keyframes wave{0%{transform:scale(1)}5%{transform:scale(1.9);fill:var(--accent)}12%,100%{transform:scale(1)}}
+.rv .mini{display:block;width:clamp(240px,19vw,320px);height:auto;overflow:visible}
+.rv .mp{cursor:pointer}.rv .mp .hit{fill:transparent}.rv .mp .d{fill:#fbf3ea;transition:r .2s}.rv .mp:hover .d,.rv .mp:focus-visible .d{fill:var(--accent)}
+.rv .mp.cur .d{fill:var(--accent);stroke:#fbf3ea;stroke-width:6}.rv .mp:focus{outline:none}.rv .mp:focus-visible .hit{stroke:var(--accent);stroke-width:6}
+.rv .mini path{fill:#82924a;fill-opacity:.9;stroke:#fbf3ea;stroke-opacity:.7;stroke-width:5}
+.rv .mini .me{fill:#c0322e;stroke:#fbf3ea;stroke-width:8}.rv .mp.cur .me{stroke:var(--accent);stroke-width:12}
+.rv .mini .ring{fill:none;stroke:var(--accent);stroke-width:5;animation:ping 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ping{from{transform:scale(.6);opacity:1}to{transform:scale(2.4);opacity:0}}
+.rv .cr{position:absolute;right:clamp(18px,4vw,64px);bottom:10px;font-size:11.5px;opacity:.65;margin:0}.rv .cr a{color:inherit}
+.rv button:focus-visible,.rv .go:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:760px){
+ .rv .sh{background:linear-gradient(0deg,rgba(52,22,22,.95) 0%,rgba(52,22,22,.82) 45%,rgba(52,22,22,.1) 75%,rgba(52,22,22,.25) 100%)}
+ .rv .txt{left:22px;right:22px;width:auto;bottom:262px;max-height:calc(100svh - 230px)}
+ .rv h2{font-size:clamp(42px,12vw,60px)}
+ .rv .cols{grid-template-columns:1fr;gap:18px}
+ .rv .ctl{left:22px;right:22px;bottom:30px;justify-content:center}
+ .rv .ctl button,.rv .x{width:48px;height:48px}
+ .rv .mwrap{margin:0 auto}
+ .rv .mini{width:min(230px,62vw)}
+ .rv .num{top:24px}
+ .rv .cr{left:22px;right:auto;bottom:6px}
+}
+@media (prefers-reduced-motion:reduce){.rv,.rv .img,.rv .txt>*{transition:none!important}}
 .place:focus-visible .ring{stroke:var(--accent);stroke-width:2}
 .lnk{fill:none;stroke:var(--accent);stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1}
 .lnk.draw{animation:draw 1.1s ease forwards}
@@ -90,22 +140,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @keyframes breathe{50%{opacity:.22;transform:scale(1.15)}}
 .home circle.disc{fill:#fbf3ea}
 .home text{font:italic 500 21px Cormorant,serif;fill:var(--ink);paint-order:stroke;stroke:var(--deep);stroke-width:4px;stroke-opacity:.5}
-.card{position:absolute;top:0;right:0;bottom:0;width:min(560px,44%);background:rgba(84,44,44,.96);padding:44px 40px 36px;overflow:auto;transform:translateX(104%);transition:transform .55s cubic-bezier(.2,.7,.2,1);visibility:hidden}
-.card.open{transform:none;visibility:visible}
-.card .ph{position:absolute;left:0;right:0;top:0;height:var(--phh);background:#54302e var(--img) var(--pos,50% 50%)/cover no-repeat;pointer-events:none}
-.card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(84,44,44,0) 0%,rgba(84,44,44,.12) 40%,rgba(84,44,44,.78) 78%,rgba(84,44,44,.96) 100%)}
-.card{--phh:clamp(300px,54vh,480px)}
-.card.hasimg #cbody{position:relative;padding-top:calc(var(--phh) - 190px)}
-.card .cr{font-size:12px;color:var(--mute);opacity:.8;margin-top:22px}.card .cr a{color:inherit}
-.card .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:rgba(60,30,30,.4);border-radius:50%;z-index:2;color:var(--ink);font:300 30px/1 Jost,sans-serif;cursor:pointer;opacity:.8}
-.card .x:hover{opacity:1}
-.card .t{font:italic 20px Cormorant,serif;color:var(--accent);margin:0}
-.card h2{font-size:clamp(34px,3.4vw,46px);margin:4px 0 8px}
-.card .m{font-size:14px;color:var(--mute);margin:0 0 22px;letter-spacing:.02em}
-.card h3{font:400 12px Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:22px 0 6px}
-.card p{margin:0;font-size:18px;line-height:1.7;max-width:none}
-.card .go{display:inline-block;margin-top:26px;color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;font-size:15px}
-.card .go:hover{opacity:.75}
 .index{display:flex;flex-wrap:wrap;gap:2px 0;margin:26px 0 0;padding:18px 0 0;border-top:1px solid rgba(251,243,234,.22);list-style:none}
 .index button{background:none;border:0;color:var(--mute);font:italic 400 21px Cormorant,serif;padding:6px 0;min-height:44px;cursor:pointer}
 .index li:not(:last-child)::after{content:"·";color:rgba(251,243,234,.35);margin:0 12px}
@@ -113,16 +147,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .index button:focus-visible,.card .x:focus-visible,.card .go:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
 .note{font-size:13px;color:var(--mute);opacity:.75;margin:18px 0 40px}
 @media(max-width:760px){
- .card{--phh:260px}
- .card.hasimg #cbody{padding-top:calc(var(--phh) - 110px)}
  .map{height:auto;min-height:0;aspect-ratio:1/0.95}
 
  .lab{font-size:calc(8.5px*var(--k));letter-spacing:.16em}
  .home text{font-size:16px}
  .lab.far{display:none}
  .stage.open .map{transform:none}
- .card{position:fixed;top:auto;left:0;right:0;bottom:0;width:auto;max-height:80svh;padding:34px 22px 30px;transform:translateY(104%);background:#54302e;z-index:40;box-shadow:0 -10px 40px rgba(40,15,12,.35)}
- .card p{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){.terr *,.terr *::before,.terr *::after{animation:none!important;transition:none!important}.lnk{stroke-dashoffset:0}}
 
@@ -200,7 +230,7 @@ body.lock{overflow:hidden}
 </div></header>
 <div class="stage" id="stage">
   <div class="map" id="map"><canvas id="cv"></canvas><svg id="sv" role="group" aria-label="Mappa dell'Irpinia"></svg></div>
-  <aside class="card" id="card" aria-live="polite" aria-hidden="true"><div class="ph" id="ph"></div><button class="x" id="cx" aria-label="Chiudi">×</button><div id="cbody"></div></aside>
+  
  </div>
 <main class="wrap">
  <p class="note">Distanze in linea d'aria dal Casino Rosso. Confini amministrativi: openpolis, dati ISTAT.</p>
@@ -245,7 +275,7 @@ const D={"W":1000,"H":759.8,"prov":"M198.7,363.0L202.1,362.6L203.9,362.3L208.1,3
 const P=D.places,[hx,hy]=D.home;
 const VB={x:D.vb[0],y:D.vb[1],w:D.vb[2],h:D.vb[3]};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const stage=document.getElementById('stage'),mapEl=document.getElementById('map'),cv=document.getElementById('cv'),sv=document.getElementById('sv'),card=document.getElementById('card'),cbody=document.getElementById('cbody');
+const stage=document.getElementById('stage'),mapEl=document.getElementById('map'),cv=document.getElementById('cv'),sv=document.getElementById('sv');
 
 
 sv.innerHTML=`<path class="brd" d="${D.borders}"/><path class="irp" d="${D.irp}"/>
@@ -254,24 +284,24 @@ ${D.labels.map(([n,x,y])=>`<text class="lab${n==="Caserta"?" far":""}" x="${x}" 
 <g class="home" tabindex="0" role="button" aria-label="Il Casino Rosso" transform="translate(${hx} ${hy})"><g class="s"><circle class="halo" r="32"/><circle class="disc" r="18"/><image href="${LOGO}" x="-14" y="-10" width="28" height="20"/><text x="-26" y="-24" text-anchor="end">Il Casino Rosso</text></g></g>
 ${P.map((p,i)=>`<g class="place" tabindex="0" role="button" aria-label="${esc(p.nome)}" data-i="${i}" transform="translate(${p.xy[0]} ${p.xy[1]})"><g class="s"><circle class="hit" r="16"/><circle class="ring" r="7.5"/><circle class="dot" r="3"/><text x="${p.xy[0]>hx?12:-12}" y="-11" text-anchor="${p.xy[0]>hx?'start':'end'}">${esc(p.luogo)}</text></g></g>`).join('')}`;
 const gmap=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
-const homeCard=`<p class="t">Il punto di partenza</p><h2>Il Casino Rosso</h2><p class="m">Contrada Bosco Faiano 3 · Torre Le Nocelle (AV)</p><p>Un antico casino di caccia sulle colline tra il Calore e il Sabato, nel cuore dell'Irpinia del vino. Da qui, in mezz'ora o poco più, si raggiungono castelli, vigne, abbazie e paesaggi unici.</p><a class="go" href="${gmap('Il Casino Rosso, Torre Le Nocelle')}" target="_blank" rel="noopener">Apri su Google Maps</a>`;
+const _homeCard=`<p class="t">Il punto di partenza</p><h2>Il Casino Rosso</h2><p class="m">Contrada Bosco Faiano 3 · Torre Le Nocelle (AV)</p><p>Un antico casino di caccia sulle colline tra il Calore e il Sabato, nel cuore dell'Irpinia del vino. Da qui, in mezz'ora o poco più, si raggiungono castelli, vigne, abbazie e paesaggi unici.</p><a class="go" href="${gmap('Il Casino Rosso, Torre Le Nocelle')}" target="_blank" rel="noopener">Apri su Google Maps</a>`;
 /* canvas */
 const ctx=cv.getContext('2d');
 const dec=runs=>{const[gx,gy,gs]=D.grid,dy=gs*.866,o=[];runs.forEach((r,ri)=>{for(let k=0;k<r.length;k+=2)for(let c=r[k];c<r[k]+r[k+1];c++)o.push(gx+c*gs+(ri%2?gs/2:0),gy+ri*dy)});return o};
 const din=dec(D.rin),dout=dec(D.rout),NI=din.length/2;
 const tw=new Float32Array(NI).map(()=>Math.random()*6.28);
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let sel=-1,W=0,H=0,dpr=1,sc=1,ox=0,oy=0,bg=null;
-function resize(){dpr=Math.min(2,window.devicePixelRatio||1);W=mapEl.clientWidth;H=mapEl.clientHeight;const mob=W<=760,mx=mob?60:300,my=mob?60:130;sc=Math.min(W/(1000+2*mx),H/(760+2*my));ox=W/2-500*sc;oy=H/2-380*sc;sv.setAttribute('viewBox',`${(-ox/sc).toFixed(1)} ${(-oy/sc).toFixed(1)} ${(W/sc).toFixed(1)} ${(H/sc).toFixed(1)}`);
- sv.style.setProperty('--k',(1/sc).toFixed(3));
- cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
- bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;const b=bg.getContext('2d');
- b.setTransform(dpr*sc,0,0,dpr*sc,ox*dpr,oy*dpr);b.fillStyle='#82924a';b.fill(new Path2D(D.irp),'evenodd');b.fillStyle='rgba(251,243,234,.13)';
- const r=rad(.9);for(let i=0;i<dout.length;i+=2){b.beginPath();b.arc(dout[i],dout[i+1],r,0,6.283);b.fill()}
- draw(performance.now());if(card.classList.contains('open'))place()}
+let sel=-1,W=0,H=0,dpr=1,sc=1,ox=0,oy=0,bg=null,anim=null;const PANEL=.55;
+function fit(open){const mob=W<=760;if(open&&!mob){const LW=W*(1-PANEL),s2=Math.min((LW-70)/1000,(H-120)/760,1e9);return{sc:s2,ox:LW/2-500*s2,oy:H/2-380*s2}}const mx=mob?60:300,my=mob?60:130,s1=Math.min(W/(1000+2*mx),H/(760+2*my));return{sc:s1,ox:W/2-500*s1,oy:H/2-380*s1}}
+function setView(v){sc=v.sc;ox=v.ox;oy=v.oy;sv.setAttribute('viewBox',`${(-ox/sc).toFixed(1)} ${(-oy/sc).toFixed(1)} ${(W/sc).toFixed(1)} ${(H/sc).toFixed(1)}`);sv.style.setProperty('--k',(1/sc).toFixed(3))}
+function paintBg(c){c.setTransform(dpr*sc,0,0,dpr*sc,ox*dpr,oy*dpr);c.fillStyle='#82924a';c.fill(new Path2D(D.irp),'evenodd');c.fillStyle='rgba(251,243,234,.13)';const r=rad(.9);for(let i=0;i<dout.length;i+=2){c.beginPath();c.arc(dout[i],dout[i+1],r,0,6.283);c.fill()}}
+function cache(){bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;paintBg(bg.getContext('2d'))}
+function resize(){dpr=Math.min(2,window.devicePixelRatio||1);W=mapEl.clientWidth;H=mapEl.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);setView(fit(false));cache();draw(performance.now())}
+function goTo(open){const from={sc,ox,oy},to=fit(open);if(calm){setView(to);cache();draw(0);return}const t0=performance.now(),dur=750;bg=null;
+ anim=t=>{let k=Math.min(1,(t-t0)/dur);k=1-Math.pow(1-k,3);setView({sc:from.sc+(to.sc-from.sc)*k,ox:from.ox+(to.ox-from.ox)*k,oy:from.oy+(to.oy-from.oy)*k});if(k>=1){anim=null;cache()}}}
 function rad(px){const sp=9*sc;return Math.min(px,sp*.3)/sc}
 function near(x,y){if(sel<0)return 0;const[px,py]=P[sel].xy,vx=px-hx,vy=py-hy,L=vx*vx+vy*vy;let t=((x-hx)*vx+(y-hy)*vy)/L;t=t<0?0:t>1?1:t;const dx=x-(hx+t*vx),dy=y-(hy+t*vy),d=Math.sqrt(dx*dx+dy*dy);return d<26?1-d/26:0}
-function draw(now){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);if(bg)ctx.drawImage(bg,0,0);
+function draw(now){if(anim)anim(now);ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);if(bg)ctx.drawImage(bg,0,0);else paintBg(ctx);
  ctx.setTransform(dpr*sc,0,0,dpr*sc,ox*dpr,oy*dpr);const r=rad(1.35);
  for(let i=0;i<NI;i++){const x=din[2*i],y=din[2*i+1],dh=Math.hypot(x-hx,y-hy),n=near(x,y);
   const a=.34+(calm?0:.1*Math.sin(now/900+tw[i]))+(dh<130?.3*(1-dh/130):0);
@@ -281,25 +311,28 @@ const loop=t=>{draw(t);requestAnimationFrame(loop)};
 resize();if(!calm)requestAnimationFrame(loop);
 new ResizeObserver(resize).observe(mapEl);
 /* selection */
-const lnk=document.getElementById('lnk'),pulse=document.getElementById('pulse');let pt=0,last=null;
-const ph=document.getElementById('ph');
-let at=null;
-function place(){if(!at||innerWidth<=760)return;const[x0,y0]=at,x=ox+x0*sc,y=oy+y0*sc,cw=card.offsetWidth,ch=card.offsetHeight,g=44;
- let left=x+g;if(left+cw>W-16)left=x-g-cw;if(left<16)left=Math.max(16,Math.min(W-cw-16,x-cw/2));
- const top=Math.max(16,Math.min(H-ch-16,y-ch*.38));card.style.setProperty('--cx',left+'px');card.style.setProperty('--cy',top+'px');card.style.setProperty('--ox',(left>x?'0':'100%'))}
-function openCard(html,f){cbody.innerHTML=html;if(f){card.classList.add('hasimg');ph.hidden=false;ph.style.setProperty('--img',`url("${f.src}")`);ph.style.setProperty('--pos',f.pos||'50% 50%')}else{card.classList.remove('hasimg');ph.hidden=true}card.classList.add('open');stage.classList.add('open');card.setAttribute('aria-hidden','false');card.scrollTop=0;requestAnimationFrame(place)}
-function closeCard(){card.classList.remove('open');stage.classList.remove('open');card.setAttribute('aria-hidden','true');mark(-1);lnk.setAttribute('d','');pulse.setAttribute('cx',-999);cancelAnimationFrame(pt);sel=-1;if(calm)draw(0);if(last)last.focus()}
-function mark(i){sv.querySelectorAll('.place').forEach((g,j)=>g.classList.toggle('on',j===i));}
+const lnk=document.getElementById('lnk'),pulse=document.getElementById('pulse');let pt=0,last=null,layers=[],cur=null;
+const miniSvg=(cur)=>`<div class="mwrap"><p class="mlab v" aria-hidden="true"></p><svg class="mini" viewBox="-40 -40 1080 840" role="group" aria-label="Mini mappa: scegli un altro luogo"><path d="${D.irp}" fill-rule="evenodd"/><g class="mp${cur<0?' cur':''}" data-i="-1" tabindex="0" role="button" aria-label="Il Casino Rosso" data-n="Il Casino Rosso"><circle class="hit" cx="${hx}" cy="${hy}" r="46"/><circle class="me" cx="${hx}" cy="${hy}" r="30"/></g>${P.map((p,j)=>`<g class="mp${j===cur?' cur':''}" data-i="${j}" tabindex="0" role="button" aria-label="${esc(p.nome)}" data-n="${esc(p.nome)}"><circle class="hit" cx="${p.xy[0]}" cy="${p.xy[1]}" r="40"/>${j===cur?`<circle class="ring" cx="${p.xy[0]}" cy="${p.xy[1]}" r="40"/>`:''}<circle class="d" style="--n:${j}" cx="${p.xy[0]}" cy="${p.xy[1]}" r="${j===cur?34:20}"/></g>`).join('')}</svg></div>`;
+function content(i){if(i<0)return{f:HOMEFOTO,xy:null,html:`<p class="k">Il punto di partenza</p><h2>Il Casino Rosso</h2><p class="m">Torre Le Nocelle · Avellino</p><div class="cols"><div><p>Un antico casino di caccia sulle colline tra il Calore e il Sabato, nel cuore dell'Irpinia del vino.</p></div><div><p>Da qui, in mezz'ora o poco più, si raggiungono castelli, vigne, abbazie e paesaggi unici.</p></div></div><a class="go" href="${gmap('Il Casino Rosso, Torre Le Nocelle')}" target="_blank" rel="noopener">Apri su Google Maps</a>`,cr:''};
+ const p=P[i];return{f:p.foto,xy:p.xy,html:`<p class="k">${esc(p.tema)}</p><h2>${esc(p.nome)}</h2><p class="m">${esc(p.luogo)} · ${p.km} km dal Casino Rosso</p><div class="cols"><div><h3>La storia</h3><p>${esc(p.storia)}</p></div><div><h3>Perché andarci</h3><p>${esc(p.perche)}</p></div></div><a class="go" href="${gmap(p.nome+', '+p.luogo)}" target="_blank" rel="noopener">Apri su Google Maps</a>`,cr:p.foto?`Foto: <a href="${p.foto.pagina}" target="_blank" rel="noopener">${esc(p.foto.autore)}</a> · ${esc(p.foto.licenza)}, Wikimedia Commons`:''}}
+function origin(i){const g=i<0?sv.querySelector('.home'):sv.querySelector(`.place[data-i="${i}"]`);const r=g.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}
+function open(i){const c=content(i),[x,y]=origin(i),R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+20;
+ const el=document.createElement('section');el.className='rv';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',i<0?'Il Casino Rosso':P[i].nome);
+ el.style.cssText=`--x:${x}px;--y:${y}px;--R:${R}px`;
+ el.innerHTML=`<div class="img" style="--img:url('${c.f?c.f.src:''}');--pos:${c.f&&c.f.pos||'50% 50%'}"></div><div class="sh"></div>${i>=0?`<p class="num"><b>${String(i+1).padStart(2,'0')}</b>/ ${String(P.length).padStart(2,'0')}</p>`:''}<div class="txt">${c.html}</div><button class="x" aria-label="Chiudi">×</button><div class="ctl">${miniSvg(i)}</div>${c.cr?`<p class="cr">${c.cr}</p>`:''}`;
+ document.body.appendChild(el);layers.push(el);cur=i;document.body.classList.add('lock');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));
+ el.querySelector('.x').onclick=close;el.querySelectorAll('.ctl button').forEach(b=>b.onclick=()=>step(+b.dataset.d));
+ const lab=el.querySelector('.mlab'),HINT=matchMedia('(hover:hover)').matches?'Clicca un punto per esplorare':'Tocca un punto per esplorare';lab.textContent=HINT;el.querySelector('.mini').addEventListener('pointerenter',()=>el.classList.add('seen'),{once:true});el.querySelectorAll('.mp').forEach(g=>{const go=()=>{const n=+g.dataset.i;if(n!==cur){last=n<0?sv.querySelector('.home'):sv.querySelector(`.place[data-i="${n}"]`);pick(n)}};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});const sh=()=>{lab.textContent=g.dataset.n;lab.classList.add('nm')},hd=()=>{lab.textContent=HINT;lab.classList.remove('nm')};g.addEventListener('mouseenter',sh);g.addEventListener('focus',sh);g.addEventListener('mouseleave',hd);g.addEventListener('blur',hd)});
+ setTimeout(()=>{layers.filter(l=>l!==el).forEach(l=>l.remove());layers=[el];el.querySelector('.x').focus({preventScroll:true})},calm?0:1000)}
+function step(d){const n=cur<0?(d>0?0:P.length-1):(cur+d+P.length)%P.length;pick(n)}
+function close(){const el=layers[layers.length-1];if(!el)return;el.classList.remove('on');const done=()=>{layers.forEach(l=>l.remove());layers=[];cur=null;document.body.classList.remove('lock');mark(-1);lnk.setAttribute('d','');pulse.setAttribute('cx',-999);cancelAnimationFrame(pt);sel=-1;if(calm)draw(0);if(last)last.focus({preventScroll:true})};if(calm)done();else setTimeout(done,900)}
+function mark(i){sv.querySelectorAll('.place').forEach((g,j)=>g.classList.toggle('on',j===i))}
 function pick(i){sel=i;mark(i);cancelAnimationFrame(pt);
- if(i<0){lnk.setAttribute('d','');pulse.setAttribute('cx',-999);at=[hx,hy];openCard(homeCard,HOMEFOTO);if(calm)draw(0);return}
- const p=P[i],[px,py]=p.xy;at=p.xy;const mx=(hx+px)/2,my=(hy+py)/2-Math.hypot(px-hx,py-hy)*.18;
- lnk.setAttribute('d',`M${hx},${hy} Q${mx},${my} ${px},${py}`);lnk.classList.remove('draw');void lnk.getBoundingClientRect();lnk.classList.add('draw');
- openCard(`<p class="t">${esc(p.tema)}</p><h2>${esc(p.nome)}</h2><p class="m">${esc(p.luogo)} · circa ${p.km} km dal Casino Rosso</p><h3>La storia</h3><p>${esc(p.storia)}</p><h3>Perché andarci</h3><p>${esc(p.perche)}</p><a class="go" href="${gmap(p.nome+', '+p.luogo)}" target="_blank" rel="noopener">Apri su Google Maps</a>${p.foto?`<p class="cr">Foto: <a href="${p.foto.pagina}" target="_blank" rel="noopener">${esc(p.foto.autore)}</a> · ${esc(p.foto.licenza)}, Wikimedia Commons</p>`:''}`,p.foto);
- if(!calm){const L=lnk.getTotalLength(),t0=performance.now();const run=t=>{const q=lnk.getPointAtLength((((t-t0)/2600)%1)*L);pulse.setAttribute('cx',q.x);pulse.setAttribute('cy',q.y);pt=requestAnimationFrame(run)};pt=requestAnimationFrame(run)}else draw(0)}
+ if(i>=0){const p=P[i],[px,py]=p.xy,mx=(hx+px)/2,my=(hy+py)/2-Math.hypot(px-hx,py-hy)*.18;lnk.setAttribute('d',`M${hx},${hy} Q${mx},${my} ${px},${py}`)}else lnk.setAttribute('d','');
+ open(i)}
 sv.querySelectorAll('.place,.home').forEach(g=>{const f=()=>{last=g;pick(g.dataset.i===undefined?-1:+g.dataset.i)};g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
-document.getElementById('cx').onclick=closeCard;
-mapEl.addEventListener('click',e=>{if(!e.target.closest('.place,.home')&&card.classList.contains('open'))closeCard()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&card.classList.contains('open'))closeCard()});
+document.addEventListener('keydown',e=>{if(cur===null)return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)});
 }
 </script>
 </body>
