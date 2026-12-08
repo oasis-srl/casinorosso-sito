@@ -154,22 +154,13 @@ body.alt{background:#efe6da}
 .ts .sky{background:linear-gradient(rgba(255,255,255,.9),transparent);opacity:.6}
 .ts .hint{color:#fbf3ea!important;text-shadow:0 1px 10px rgba(0,0,0,.5)}
 .alt .nav:not(.open){color:#fbf3ea!important}
-@media(max-width:760px){.ts .st{padding:0}.ts .frame{width:auto}.ts .ph.day{background-image:url(img/casa-giorno.jpg)!important}.ts .ph.night{background-image:url(img/sera-vert.jpg)!important}.ts .ph{background-position:50% 55%}.ts .shade{background:linear-gradient(0deg,rgba(28,14,18,.7) 0%,rgba(28,14,18,.3) 40%,rgba(28,14,18,0) 65%)}.ts .txt{left:20px;right:20px;bottom:60px}.ts .lab{right:auto;left:20px;bottom:22px}}
+@media(max-width:760px){.ts .st{padding:0}.ts .frame{width:auto}.ts .ph.day{background-image:url(img/giorno-vert.jpg)!important}.ts .ph.night{background-image:url(img/sera-vert.jpg)!important}.ts .ph{background-position:50% 55%}.ts .shade{background:linear-gradient(0deg,rgba(28,14,18,.7) 0%,rgba(28,14,18,.3) 40%,rgba(28,14,18,0) 65%)}.ts .txt{left:20px;right:20px;bottom:60px}.ts .lab{right:auto;left:20px;bottom:22px}}
 
-/* banner cielo */
-.alt .nav:not(.open){pointer-events:none}.alt .nav:not(.open) a,.alt .nav:not(.open) button{pointer-events:auto}
-.ts .sky,.ts .sun:not(.skyband),.ts .hint{display:none!important}
-.ts .skyband{position:absolute;left:0;right:0;top:0;height:clamp(64px,9vh,86px);z-index:4;overflow:hidden;cursor:ew-resize;touch-action:pan-y;opacity:0;animation:fade 1s .6s forwards}
-.ts .skyband:focus-visible{outline:2px solid #fbf3ea;outline-offset:-4px}
-.ts .bsky{position:absolute;inset:0;background:linear-gradient(180deg,var(--b1,#3f7fd0),var(--b2,#9cc6ee))}
-.ts .stars{position:absolute;inset:0;opacity:clamp(0,calc((var(--p) - .62)*3),1);background-image:radial-gradient(1px 1px at 12% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 27% 62%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 41% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 58% 48%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 69% 18%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 83% 40%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 93% 70%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 6% 75%,#fff 50%,transparent 51%)}
-.ts .orb{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;left:var(--x);top:var(--y)}
-.ts .sunb{background:var(--sunc,#ffd56b);box-shadow:0 0 22px 6px var(--sunc,#ffd56b);--x:calc(24% + min(var(--p),.6)/.6*58%);opacity:clamp(0,calc((.6 - var(--p))*25),1);--y:calc(32% + min(var(--p),.6)/.6*90%)}
-.ts .moon{background:transparent;box-shadow:7px -3px 0 0 #f6efdc;filter:drop-shadow(0 0 6px rgba(246,239,220,.6));--x:calc(30% + max(0,var(--p) - .5)/.5*26%);--y:calc(125% - max(0,var(--p) - .5)/.5*88%)}
-.ts .hz{position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.45)}
-.ts .bhint{position:absolute;right:max(4vw,18px);top:50%;transform:translateY(-50%);margin:0;font:400 16px Caslon,Georgia,serif;letter-spacing:.02em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35);opacity:clamp(0,calc(.95 - var(--p)*6),.95);white-space:nowrap}
-.ts .txt{bottom:clamp(50px,11vh,130px)}
-@media(max-width:760px){.ts .skyband{height:64px}.ts .bhint{display:none}}
+/* tramonto: giorno -> sera in dissolvenza (foto allineate) */
+.ts .ph.night{display:block!important;-webkit-mask-image:none!important;mask-image:none!important;transform:none!important;opacity:clamp(0,calc((var(--p) - .42)*2.6),1)}
+.ts .ph.day{filter:brightness(calc(1 - var(--p)*.3)) saturate(calc(1 + var(--g,0)*.3))}
+.ts .gold{opacity:calc(var(--g,0)*.8)!important;mix-blend-mode:overlay;background:linear-gradient(180deg,rgba(255,150,70,.9),rgba(255,110,60,.7) 60%,rgba(190,70,60,.6))!important}
+.ts .dusk{display:none}
 @media (prefers-reduced-motion:reduce){.ts .frame,.ts h1 .w,.ts .fadein{animation:none!important;opacity:1!important;transform:none!important}}
 </style>
 <section class="ts" id="top" aria-label="Il Casino Rosso, dal giorno alla sera">
@@ -179,13 +170,8 @@ body.alt{background:#efe6da}
    <span class="rule fadein"></span>
    <p class="fadein">Un antico casino di caccia sulle colline di <span style="white-space:nowrap">Torre Le Nocelle</span>, in Irpinia.</p>
   </div>
-  <div class="frame" role="img" aria-label="Il casino al tramonto: scorrendo la pagina si passa dal giorno alla sera"><div class="ph day" style="--i:url(img/giorno-oriz.jpg)"></div><div class="gold"></div><div class="ph night" style="--i:url(img/sera-oriz.jpg)"></div><div class="shade"></div><span class="lab d">di giorno</span><span class="lab s">di sera</span></div>
-  <div class="skyband" id="sun" role="slider" tabindex="0" aria-label="Dal giorno alla notte: trascina o scorri" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-   <div class="bsky"></div><div class="stars" aria-hidden="true"></div>
-   <span class="orb sunb" aria-hidden="true"></span><span class="orb moon" aria-hidden="true"></span>
-   <span class="hz" aria-hidden="true"></span>
-   <p class="bhint" aria-hidden="true">scorri e guarda il tramonto</p>
-  </div>
+  <div class="frame" role="img" aria-label="Il casino al tramonto: scorrendo la pagina si passa dal giorno alla sera"><div class="ph day" style="--i:url(img/giorno-oriz.jpg)"></div><div class="gold"></div><div class="ph night" style="--i:url(img/sera-oriz.jpg)"></div><div class="dusk"></div><div class="shade"></div><span class="lab d">di giorno</span><span class="lab s">di sera</span></div>
+  <div class="sky" aria-hidden="true"></div><p class="hint" aria-hidden="true"><span class="fadein">scorri e guarda il tramonto</span></p><div class="sun" id="sun" role="slider" tabindex="0" aria-label="Tramonto: trascina il sole" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
  </div>
 </section>
 
@@ -230,12 +216,12 @@ const C={bg:[[239,230,218],[226,186,160],[44,32,52]],tc:[[122,46,44],[122,46,44]
 const at=(k,p)=>{const s=C[k];return p<.5?mix(s[0],s[1],p*2):mix(s[1],s[2],(p-.5)*2)};
 let tk=0;const upd=()=>{tk=0;const r=sec.getBoundingClientRect(),span=sec.offsetHeight-innerHeight;let p=Math.max(0,Math.min(1,-r.top/span));const e=p*p*(3-2*p);
  R.style.setProperty('--p',e.toFixed(3));R.style.setProperty('--g',(Math.sin(Math.PI*Math.min(1,p*1.3))).toFixed(3));
- sec.style.setProperty('--bg',rgb(at('bg',e)));const bg=at('bg',e),L=(.2126*bg[0]+.7152*bg[1]+.0722*bg[2])/255,dark=L<.5;sec.style.setProperty('--tc',dark?'rgb(246,226,206)':'rgb(122,46,44)');sec.style.setProperty('--sc',dark?'rgb(222,204,194)':'rgb(98,68,60)');R.style.setProperty('--navc',dark?'rgb(246,226,206)':'rgb(59,38,35)');sec.style.setProperty('--sunc',rgb(at('sun',e)));document.body.style.background=rgb(at('bg',e));const K=[[0,[63,127,208],[156,198,238]],[.3,[96,140,200],[236,196,150]],[.5,[214,106,78],[250,186,116]],[.7,[92,52,86],[196,104,92]],[1,[18,20,46],[52,44,88]]];let j=0;while(j<K.length-2&&e>K[j+1][0])j++;const tt=(e-K[j][0])/(K[j+1][0]-K[j][0]),sk=i=>mix(K[j][i+1],K[j+1][i+1],Math.max(0,Math.min(1,tt)));sun.style.setProperty('--b1',rgb(sk(0)));sun.style.setProperty('--b2',rgb(sk(1)));sun.setAttribute('aria-valuenow',Math.round(p*100))};
+ sec.style.setProperty('--bg',rgb(at('bg',e)));const bg=at('bg',e),L=(.2126*bg[0]+.7152*bg[1]+.0722*bg[2])/255,dark=L<.5;sec.style.setProperty('--tc',dark?'rgb(246,226,206)':'rgb(122,46,44)');sec.style.setProperty('--sc',dark?'rgb(222,204,194)':'rgb(98,68,60)');R.style.setProperty('--navc',dark?'rgb(246,226,206)':'rgb(59,38,35)');sec.style.setProperty('--sunc',rgb(at('sun',e)));document.body.style.background=rgb(at('bg',e));sun.setAttribute('aria-valuenow',Math.round(p*100))};
 addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true});
-const sun=document.getElementById('sun');let drag=false;
-const go=x=>{const r=sun.getBoundingClientRect(),q=Math.max(0,Math.min(1,((x-r.left)/r.width-.24)/.58*.6)),span=sec.offsetHeight-innerHeight;scrollTo(0,sec.offsetTop+q*span)};
-sun.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag=true;sun.setPointerCapture(e.pointerId);go(e.clientX);e.preventDefault()});
-sun.addEventListener('pointermove',e=>{if(drag)go(e.clientX)});
+const sun=document.getElementById('sun'),sky=document.querySelector('.ts .sky');let drag=false;
+const go=y=>{const r=sky.getBoundingClientRect(),q=Math.max(0,Math.min(1,(y-r.top)/r.height)),span=sec.offsetHeight-innerHeight;scrollTo(0,sec.offsetTop+q*span)};
+sun.addEventListener('pointerdown',e=>{drag=true;sun.setPointerCapture(e.pointerId);e.preventDefault()});
+sun.addEventListener('pointermove',e=>{if(drag)go(e.clientY)});
 sun.addEventListener('pointerup',()=>drag=false);sun.addEventListener('pointercancel',()=>drag=false);
 sun.addEventListener('keydown',e=>{const span=sec.offsetHeight-innerHeight;if(e.key==='ArrowDown'||e.key==='ArrowRight'){scrollBy(0,span/10);e.preventDefault()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){scrollBy(0,-span/10);e.preventDefault()}});addEventListener('resize',upd);upd()}
 
