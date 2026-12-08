@@ -157,15 +157,20 @@ body.alt{background:#efe6da}
 @media(max-width:760px){.ts .st{padding:0}.ts .frame{width:auto}.ts .ph{background-position:50% 55%}.ts .shade{background:linear-gradient(0deg,rgba(28,14,18,.7) 0%,rgba(28,14,18,.3) 40%,rgba(28,14,18,0) 65%)}.ts .txt{left:20px;right:20px;bottom:60px}.ts .lab{right:auto;left:20px;bottom:22px}}
 
 /* tramonto: stessa foto, cambia solo la luce (notte ricavata dalla foto di giorno) */
-.ts .ph{background-size:contain!important;background-repeat:no-repeat!important;background-position:calc(100% - max(4vw,24px)) 50%!important}
+.ts .ph{background-size:contain!important;background-repeat:no-repeat!important;background-position:100% 50%!important}
 .ts .blur{position:absolute;inset:-60px;background:var(--i) 50% 50%/cover no-repeat;filter:blur(34px) brightness(.72) saturate(1.1)}
-.ts .ph.night,.ts .blur.night{display:block!important;-webkit-mask-image:none!important;mask-image:none!important;transform:none!important;opacity:clamp(0,calc((var(--p) - .4)*2.4),1)}
+.ts .ph.night,.ts .blur.night{display:block!important;transform:none!important;opacity:clamp(0,calc((var(--p) - .4)*2.4),1)}
 .ts .ph.day,.ts .blur.day{filter:brightness(calc(1 - var(--p)*.3)) saturate(calc(1 + var(--g,0)*.3))}
 .ts .blur.day{filter:blur(34px) brightness(calc(.72 - var(--p)*.2)) saturate(1.1)}
 .ts .gold{opacity:calc(var(--g,0)*.8)!important;mix-blend-mode:overlay;background:linear-gradient(180deg,rgba(255,150,70,.9),rgba(255,110,60,.7) 60%,rgba(190,70,60,.6))!important}
 .ts .dusk{display:none}
 .ts .shade{background:linear-gradient(90deg,rgba(28,14,18,.55) 0%,rgba(28,14,18,.25) 40%,rgba(28,14,18,0) 60%)!important}
 @media(max-width:760px){.ts .ph{background-position:50% 30%!important;background-size:100% auto!important}.ts .shade{background:linear-gradient(0deg,rgba(28,14,18,.75) 0%,rgba(28,14,18,.35) 35%,rgba(28,14,18,0) 55%)!important}}
+@media(min-width:761px){.ts .ph{--L:calc(100% - 100svh);-webkit-mask-image:linear-gradient(90deg,transparent var(--L),rgba(0,0,0,.55) calc(var(--L) + 9svh),#000 calc(var(--L) + 26svh))!important;mask-image:linear-gradient(90deg,transparent var(--L),rgba(0,0,0,.55) calc(var(--L) + 9svh),#000 calc(var(--L) + 26svh))!important}}
+.ts .blur.night{-webkit-mask-image:none!important;mask-image:none!important}
+@media(min-width:761px){.ts .blur{inset:0!important;background-size:calc(100% - 70svh) 100%!important;background-position:0 0!important;background-repeat:no-repeat!important}
+.ts .blur.day{background-image:url(img/giorno-bordo.jpg)!important;filter:blur(3px) brightness(calc(1 - var(--p)*.3)) saturate(calc(1 + var(--g,0)*.3))!important}
+.ts .blur.night{background-image:url(img/notte-bordo.jpg)!important;filter:blur(3px)!important}}
 @media (prefers-reduced-motion:reduce){.ts .frame,.ts h1 .w,.ts .fadein{animation:none!important;opacity:1!important;transform:none!important}}
 </style>
 <section class="ts" id="top" aria-label="Il Casino Rosso, dal giorno alla sera">
@@ -175,7 +180,7 @@ body.alt{background:#efe6da}
    <span class="rule fadein"></span>
    <p class="fadein">Un antico casino di caccia sulle colline di <span style="white-space:nowrap">Torre Le Nocelle</span>, in Irpinia.</p>
   </div>
-  <div class="frame" role="img" aria-label="Il casino al tramonto: scorrendo la pagina si passa dal giorno alla sera"><div class="blur day" style="--i:url(img/giorno-full.jpg)"></div><div class="blur night" style="--i:url(img/notte-full.jpg)"></div><div class="ph day" style="--i:url(img/giorno-full.jpg)"></div><div class="gold"></div><div class="ph night" style="--i:url(img/notte-full.jpg)"></div><div class="dusk"></div><div class="shade"></div><span class="lab d">di giorno</span><span class="lab s">di sera</span></div>
+  <div class="frame" role="img" aria-label="Il casino al tramonto: scorrendo la pagina si passa dal giorno alla sera"><div class="blur day" style="--i:url(img/giorno-wide.jpg)"></div><div class="blur night" style="--i:url(img/notte-wide.jpg)"></div><div class="ph day" style="--i:url(img/giorno-wide.jpg)"></div><div class="gold"></div><div class="ph night" style="--i:url(img/notte-wide.jpg)"></div><div class="dusk"></div><div class="shade"></div><span class="lab d">di giorno</span><span class="lab s">di sera</span></div>
   <div class="sky" aria-hidden="true"></div><p class="hint" aria-hidden="true"><span class="fadein">scorri e guarda il tramonto</span></p><div class="sun" id="sun" role="slider" tabindex="0" aria-label="Tramonto: trascina il sole" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
  </div>
 </section>
