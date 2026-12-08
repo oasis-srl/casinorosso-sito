@@ -65,7 +65,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .terr header p{color:var(--mute);margin:10px 0 0;max-width:52ch}
 .stage{position:relative;margin:14px 0 0;overflow:hidden;width:100%}
 .map{position:relative;height:calc(100svh - 72px);min-height:560px;max-height:1100px;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.stage.open .map{transform:translateX(calc(-1 * min(270px,23vw)))}
+
 .map canvas,.map svg{position:absolute;inset:0;display:block;width:100%;height:100%}
 .irp{fill:none;stroke:var(--ink);stroke-opacity:.55;stroke-width:1.1;vector-effect:non-scaling-stroke}
 .brd{fill:none;stroke:var(--ink);stroke-opacity:.14;stroke-width:1;stroke-dasharray:2 4;vector-effect:non-scaling-stroke}
@@ -89,20 +89,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @keyframes breathe{50%{opacity:.22;transform:scale(1.15)}}
 .home circle.disc{fill:#fbf3ea}
 .home text{font:italic 500 21px Cormorant,serif;fill:var(--ink);paint-order:stroke;stroke:var(--deep);stroke-width:4px;stroke-opacity:.5}
-.card{position:absolute;top:0;right:0;bottom:0;width:min(560px,44%);background:rgba(84,44,44,.96);padding:44px 40px 36px;overflow:auto;transform:translateX(104%);transition:transform .55s cubic-bezier(.2,.7,.2,1);visibility:hidden}
-.card.open{transform:none;visibility:visible}
-.card .ph{position:absolute;left:0;right:0;top:0;height:var(--phh);background:#54302e var(--img) var(--pos,50% 50%)/cover no-repeat;pointer-events:none}
+.card{position:absolute;top:var(--cy,40px);left:var(--cx,40px);width:min(480px,44vw);max-height:calc(100% - 32px);background:#5a3230;border-radius:6px;box-shadow:0 18px 50px rgba(40,14,12,.45);padding:30px 28px 26px;overflow:auto;opacity:0;transform:translateY(8px) scale(.97);transform-origin:var(--ox,0) 50%;transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1);visibility:hidden;z-index:5}
+.card.open{opacity:1;transform:none;visibility:visible}
+.card .ph{position:absolute;left:0;right:0;top:0;border-radius:6px 6px 0 0;height:var(--phh);background:#54302e var(--img) var(--pos,50% 50%)/cover no-repeat;pointer-events:none}
 .card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(84,44,44,0) 0%,rgba(84,44,44,.12) 40%,rgba(84,44,44,.78) 78%,rgba(84,44,44,.96) 100%)}
-.card{--phh:clamp(300px,54vh,480px)}
-.card.hasimg #cbody{position:relative;padding-top:calc(var(--phh) - 190px)}
+.card{--phh:260px}
+.card.hasimg #cbody{position:relative;padding-top:calc(var(--phh) - 120px)}
 .card .cr{font-size:12px;color:var(--mute);opacity:.8;margin-top:22px}.card .cr a{color:inherit}
 .card .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:rgba(60,30,30,.4);border-radius:50%;z-index:2;color:var(--ink);font:300 30px/1 Jost,sans-serif;cursor:pointer;opacity:.8}
 .card .x:hover{opacity:1}
 .card .t{font:italic 20px Cormorant,serif;color:var(--accent);margin:0}
-.card h2{font-size:clamp(34px,3.4vw,46px);margin:4px 0 8px}
-.card .m{font-size:14px;color:var(--mute);margin:0 0 22px;letter-spacing:.02em}
-.card h3{font:400 12px Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:22px 0 6px}
-.card p{margin:0;font-size:18px;line-height:1.7;max-width:none}
+.card h2{font-size:clamp(30px,2.6vw,38px);margin:4px 0 8px}
+.card .m{font-size:13.5px;color:var(--mute);margin:0 0 16px;letter-spacing:.02em}
+.card h3{font:400 11.5px Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:16px 0 5px}
+.card p{margin:0;font-size:16.5px;line-height:1.65;max-width:none}
 .card .go{display:inline-block;margin-top:26px;color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;font-size:15px}
 .card .go:hover{opacity:.75}
 .index{display:flex;flex-wrap:wrap;gap:2px 0;margin:26px 0 0;padding:18px 0 0;border-top:1px solid rgba(251,243,234,.22);list-style:none}
@@ -112,14 +112,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .index button:focus-visible,.card .x:focus-visible,.card .go:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
 .note{font-size:13px;color:var(--mute);opacity:.75;margin:18px 0 40px}
 @media(max-width:760px){
- .card{--phh:230px}
+ .card{--phh:260px}
  .card.hasimg #cbody{padding-top:calc(var(--phh) - 110px)}
  .map{height:auto;min-height:0;aspect-ratio:1/0.95}
- .stage.open .map{transform:none}
+
  .lab{font-size:calc(8.5px*var(--k));letter-spacing:.16em}
  .home text{font-size:16px}
  .lab.far{display:none}
- .card{position:fixed;top:auto;left:0;right:0;bottom:0;width:auto;max-height:80svh;padding:34px 22px 30px;transform:translateY(104%);background:#54302e;z-index:40;box-shadow:0 -10px 40px rgba(40,15,12,.35)}
+ .card{position:fixed;top:auto;left:0;right:0;bottom:0;width:auto;max-height:80svh;padding:34px 22px 30px;transform:translateY(104%);opacity:1;border-radius:14px 14px 0 0;background:#54302e;z-index:40;box-shadow:0 -10px 40px rgba(40,15,12,.35)}
  .card p{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){.terr *,.terr *::before,.terr *::after{animation:none!important;transition:none!important}.lnk{stroke-dashoffset:0}}
@@ -266,7 +266,7 @@ function resize(){dpr=Math.min(2,window.devicePixelRatio||1);W=mapEl.clientWidth
  bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;const b=bg.getContext('2d');
  b.setTransform(dpr*sc,0,0,dpr*sc,ox*dpr,oy*dpr);b.fillStyle='#82924a';b.fill(new Path2D(D.irp),'evenodd');b.fillStyle='rgba(251,243,234,.13)';
  const r=rad(.9);for(let i=0;i<dout.length;i+=2){b.beginPath();b.arc(dout[i],dout[i+1],r,0,6.283);b.fill()}
- draw(performance.now())}
+ draw(performance.now());if(card.classList.contains('open'))place()}
 function rad(px){const sp=9*sc;return Math.min(px,sp*.3)/sc}
 function near(x,y){if(sel<0)return 0;const[px,py]=P[sel].xy,vx=px-hx,vy=py-hy,L=vx*vx+vy*vy;let t=((x-hx)*vx+(y-hy)*vy)/L;t=t<0?0:t>1?1:t;const dx=x-(hx+t*vx),dy=y-(hy+t*vy),d=Math.sqrt(dx*dx+dy*dy);return d<26?1-d/26:0}
 function draw(now){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);if(bg)ctx.drawImage(bg,0,0);
@@ -281,17 +281,22 @@ new ResizeObserver(resize).observe(mapEl);
 /* selection */
 const lnk=document.getElementById('lnk'),pulse=document.getElementById('pulse');let pt=0,last=null;
 const ph=document.getElementById('ph');
-function openCard(html,f){cbody.innerHTML=html;if(f){card.classList.add('hasimg');ph.hidden=false;ph.style.setProperty('--img',`url("${f.src}")`);ph.style.setProperty('--pos',f.pos||'50% 50%')}else{card.classList.remove('hasimg');ph.hidden=true}card.classList.add('open');stage.classList.add('open');card.setAttribute('aria-hidden','false');card.scrollTop=0}
+let at=null;
+function place(){if(!at||innerWidth<=760)return;const[x0,y0]=at,x=ox+x0*sc,y=oy+y0*sc,cw=card.offsetWidth,ch=card.offsetHeight,g=44;
+ let left=x+g;if(left+cw>W-16)left=x-g-cw;if(left<16)left=Math.max(16,Math.min(W-cw-16,x-cw/2));
+ const top=Math.max(16,Math.min(H-ch-16,y-ch*.38));card.style.setProperty('--cx',left+'px');card.style.setProperty('--cy',top+'px');card.style.setProperty('--ox',(left>x?'0':'100%'))}
+function openCard(html,f){cbody.innerHTML=html;if(f){card.classList.add('hasimg');ph.hidden=false;ph.style.setProperty('--img',`url("${f.src}")`);ph.style.setProperty('--pos',f.pos||'50% 50%')}else{card.classList.remove('hasimg');ph.hidden=true}card.classList.add('open');stage.classList.add('open');card.setAttribute('aria-hidden','false');card.scrollTop=0;requestAnimationFrame(place)}
 function closeCard(){card.classList.remove('open');stage.classList.remove('open');card.setAttribute('aria-hidden','true');mark(-1);lnk.setAttribute('d','');pulse.setAttribute('cx',-999);cancelAnimationFrame(pt);sel=-1;if(calm)draw(0);if(last)last.focus()}
 function mark(i){sv.querySelectorAll('.place').forEach((g,j)=>g.classList.toggle('on',j===i));}
 function pick(i){sel=i;mark(i);cancelAnimationFrame(pt);
- if(i<0){lnk.setAttribute('d','');pulse.setAttribute('cx',-999);openCard(homeCard,HOMEFOTO);if(calm)draw(0);return}
- const p=P[i],[px,py]=p.xy,mx=(hx+px)/2,my=(hy+py)/2-Math.hypot(px-hx,py-hy)*.18;
+ if(i<0){lnk.setAttribute('d','');pulse.setAttribute('cx',-999);at=[hx,hy];openCard(homeCard,HOMEFOTO);if(calm)draw(0);return}
+ const p=P[i],[px,py]=p.xy;at=p.xy;const mx=(hx+px)/2,my=(hy+py)/2-Math.hypot(px-hx,py-hy)*.18;
  lnk.setAttribute('d',`M${hx},${hy} Q${mx},${my} ${px},${py}`);lnk.classList.remove('draw');void lnk.getBoundingClientRect();lnk.classList.add('draw');
  openCard(`<p class="t">${esc(p.tema)}</p><h2>${esc(p.nome)}</h2><p class="m">${esc(p.luogo)} · circa ${p.km} km dal Casino Rosso</p><h3>La storia</h3><p>${esc(p.storia)}</p><h3>Perché andarci</h3><p>${esc(p.perche)}</p><a class="go" href="${gmap(p.nome+', '+p.luogo)}" target="_blank" rel="noopener">Apri su Google Maps</a>${p.foto?`<p class="cr">Foto: <a href="${p.foto.pagina}" target="_blank" rel="noopener">${esc(p.foto.autore)}</a> · ${esc(p.foto.licenza)}, Wikimedia Commons</p>`:''}`,p.foto);
  if(!calm){const L=lnk.getTotalLength(),t0=performance.now();const run=t=>{const q=lnk.getPointAtLength((((t-t0)/2600)%1)*L);pulse.setAttribute('cx',q.x);pulse.setAttribute('cy',q.y);pt=requestAnimationFrame(run)};pt=requestAnimationFrame(run)}else draw(0)}
 sv.querySelectorAll('.place,.home').forEach(g=>{const f=()=>{last=g;pick(g.dataset.i===undefined?-1:+g.dataset.i)};g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
 document.getElementById('cx').onclick=closeCard;
+mapEl.addEventListener('click',e=>{if(!e.target.closest('.place,.home')&&card.classList.contains('open'))closeCard()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&card.classList.contains('open'))closeCard()});
 }
 </script>
