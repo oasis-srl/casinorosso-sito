@@ -192,6 +192,12 @@ body.alt{background:#efe6da}
 .ts .txt .rule::before{content:"";position:absolute;left:0;top:-3px;width:7px;height:7px;border:1px solid #fbf3ea;transform:rotate(45deg);background:rgba(20,15,30,.25)}
 .ts .txt .rule{margin-left:4px!important}
 @media(max-width:760px){.ts .txt .ey{display:none}.ts .txt .lo p{font-size:15.5px!important;margin-bottom:18px!important}.ts .more{font-size:15px!important}}
+.ts{height:100svh!important}.ts .sky,.ts .sun,.ts .hint{display:none!important}
+.ts .pp{position:absolute;right:clamp(16px,2.6vw,40px);bottom:clamp(18px,3vh,32px);z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid rgba(251,243,234,.75);background:rgba(20,16,30,.28);backdrop-filter:blur(4px);color:#fbf3ea;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .25s,transform .25s}
+.ts .pp:hover{background:rgba(20,16,30,.5);transform:scale(1.06)}
+.ts .pp:focus-visible{outline:2px solid #fbf3ea;outline-offset:3px}
+.ts .pp i{display:block;width:12px;height:14px;border-left:3.5px solid currentColor;border-right:3.5px solid currentColor;box-sizing:border-box}
+.ts .pp.paused i{width:0;height:0;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent currentColor;margin-left:4px}
 @media (prefers-reduced-motion:reduce){.ts .frame,.ts h1 .w,.ts .fadein{animation:none!important;opacity:1!important;transform:none!important}}
 </style>
 <section class="ts" id="top" aria-label="Il Casino Rosso, dal giorno alla sera">
@@ -202,8 +208,8 @@ body.alt{background:#efe6da}
    <p class="fadein">Un antico casino di caccia sulle colline dell'Irpinia. Oggi azienda agricola, ospitalità e luogo per eventi, tra uliveti e alberi di noci.</p>
    <a class="more fadein" href="#" data-soon>Scopri il Casino Rosso <span>→</span></a></div>
   </div>
-  <div class="frame" role="img" aria-label="Il casino al tramonto: scorrendo la pagina si passa dal giorno alla sera"><div class="blur day" style="--i:url(img/giorno-wide.jpg)"></div><div class="blur night" style="--i:url(img/notte-wide.jpg)"></div><div class="ph day" style="--i:url(img/giorno-wide.jpg)"></div><div class="gold"></div><div class="ph night" style="--i:url(img/notte-wide.jpg)"></div><div class="dusk"></div><div class="shade"></div><span class="lab d">di giorno</span><span class="lab s">di sera</span></div>
-  <div class="sky" aria-hidden="true"></div><p class="hint" aria-hidden="true"><span class="fadein">scorri e guarda il tramonto</span></p><div class="sun" id="sun" role="slider" tabindex="0" aria-label="Tramonto: trascina il sole" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+  <div class="frame" role="img" aria-label="Il casino che passa dal giorno alla sera"><div class="blur day" style="--i:url(img/giorno-wide.jpg)"></div><div class="blur night" style="--i:url(img/notte-wide.jpg)"></div><div class="ph day" style="--i:url(img/giorno-wide.jpg)"></div><div class="gold"></div><div class="ph night" style="--i:url(img/notte-wide.jpg)"></div><div class="dusk"></div><div class="shade"></div></div>
+  <button class="pp" id="pp" type="button" aria-pressed="false" aria-label="Metti in pausa il tramonto"><i></i></button><div class="sky" aria-hidden="true"></div><p class="hint" aria-hidden="true"><span class="fadein">scorri e guarda il tramonto</span></p><div class="sun" id="sun" role="slider" tabindex="0" aria-label="Tramonto: trascina il sole" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
  </div>
 </section>
 
@@ -247,10 +253,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contai
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));const rgb=c=>`rgb(${c.join(',')})`;
 const C={bg:[[239,230,218],[226,186,160],[44,32,52]],tc:[[122,46,44],[122,46,44],[246,226,206]],sc:[[107,80,72],[110,70,60],[214,196,186]],nav:[[59,38,35],[59,38,35],[246,226,206]],sun:[[242,181,68],[240,120,60],[200,70,60]]};
 const at=(k,p)=>{const s=C[k];return p<.5?mix(s[0],s[1],p*2):mix(s[1],s[2],(p-.5)*2)};
-let tk=0;const upd=()=>{tk=0;const r=sec.getBoundingClientRect(),span=sec.offsetHeight-innerHeight;let p=Math.max(0,Math.min(1,-r.top/span));const e=p*p*(3-2*p);
+let run=!matchMedia('(prefers-reduced-motion:reduce)').matches,acc=0,last=performance.now();
+const clock=()=>{const n=performance.now();if(run)acc+=(n-last)/1000;last=n;return acc%16};
+const pp=document.getElementById('pp');
+const setRun=r=>{run=r;last=performance.now();pp.classList.toggle('paused',!r);pp.setAttribute('aria-pressed',String(!r));pp.setAttribute('aria-label',r?'Metti in pausa il tramonto':'Riprendi il tramonto')};
+setRun(run);pp.addEventListener('click',()=>setRun(!run));
+let tk=0;const upd=()=>{tk=0;const r=sec.getBoundingClientRect(),span=sec.offsetHeight-innerHeight;const t=window.__t??clock();let p=t<3?0:t<8?(t-3)/5:t<11?1:1-(t-11)/5;const e=p*p*(3-2*p);
  R.style.setProperty('--p',e.toFixed(3));R.style.setProperty('--g',(Math.sin(Math.PI*Math.min(1,p*1.3))).toFixed(3));
  sec.style.setProperty('--bg',rgb(at('bg',e)));const bg=at('bg',e),L=(.2126*bg[0]+.7152*bg[1]+.0722*bg[2])/255,dark=L<.5;sec.style.setProperty('--tc',dark?'rgb(246,226,206)':'rgb(122,46,44)');sec.style.setProperty('--sc',dark?'rgb(222,204,194)':'rgb(98,68,60)');R.style.setProperty('--navc',dark?'rgb(246,226,206)':'rgb(59,38,35)');sec.style.setProperty('--sunc',rgb(at('sun',e)));document.body.style.background=rgb(at('bg',e));sun.setAttribute('aria-valuenow',Math.round(p*100))};
-addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true});
+addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true});setTimeout(function loop(){upd();requestAnimationFrame(loop)},0);
 const sun=document.getElementById('sun'),sky=document.querySelector('.ts .sky');let drag=false;
 const go=y=>{const r=sky.getBoundingClientRect(),q=Math.max(0,Math.min(1,(y-r.top)/r.height)),span=sec.offsetHeight-innerHeight;scrollTo(0,sec.offsetTop+q*span)};
 sun.addEventListener('pointerdown',e=>{drag=true;sun.setPointerCapture(e.pointerId);e.preventDefault()});
