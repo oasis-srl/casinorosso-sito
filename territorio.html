@@ -268,22 +268,21 @@ body.lock{overflow:hidden}
 @media(max-width:760px){.pn-bar{margin-left:calc(-1*(max(4vw,14px) + 11px));margin-right:calc(-1*(max(4vw,14px) + 11px));padding-left:calc(max(4vw,14px) + 11px);padding-right:calc(max(4vw,14px) + 11px)}.pn-bar .l{font-size:12px}}
 /* scheda prodotto compatta */
 .rv.sm{inset:auto;top:calc(72px + 24px);right:clamp(16px,3vw,48px);bottom:24px;width:min(440px,calc(100vw - 32px));max-height:680px;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(20,8,8,.45),0 0 0 1px rgba(251,243,234,.12)}
-.rv.sm .img{inset:0 0 auto 0;height:44%;transform:scale(1.08)}
+.rv.sm .img{inset:0;height:auto;transform:scale(1.08)}
 .rv.sm.on .img{transform:scale(1)}
-.rv.sm .sh{background:linear-gradient(180deg,rgba(60,29,28,.15) 0%,rgba(60,29,28,.55) 30%,#3c1d1c 46%,#3c1d1c 100%)}
-.rv.sm .txt{left:28px;right:28px;top:30%;bottom:auto;width:auto;max-height:calc(70% - 48px);overflow:auto;padding-bottom:8px}
+.rv.sm .sh{background:linear-gradient(180deg,rgba(40,16,16,.25) 0%,rgba(40,16,16,.55) 28%,rgba(40,16,16,.8) 48%,rgba(40,16,16,.88) 100%)}
+.rv.sm .txt{left:28px;right:28px;top:26%;bottom:auto;width:auto;max-height:calc(70% - 48px);overflow:auto;padding-bottom:8px}
 .rv.sm h2{font-size:clamp(32px,2.6vw,40px)!important;margin-bottom:6px}
 .rv.sm .k{font-size:18px}
 .rv.sm .m{font-size:11.5px;margin-bottom:14px}
 .rv.sm .cols{grid-template-columns:1fr!important;gap:14px;padding-top:14px}
-.rv.sm .cols p{font-size:14.5px;line-height:1.6}
+.rv.sm .cols p{font-size:14.5px;line-height:1.6;color:rgba(251,243,234,.94)}.rv.sm .txt{text-shadow:0 1px 12px rgba(20,8,8,.45)}
 .rv.sm .x{top:16px;right:16px;width:42px;height:42px;font-size:24px}
 .rv.sm .ctl{display:none}
 .rv.sm .cr{left:28px;right:28px;bottom:10px;font-size:10.5px}
 @media(max-width:760px){
  .rv.sm{top:auto;left:0;right:0;bottom:0;width:auto;height:min(76vh,620px);max-height:none;border-radius:20px 20px 0 0}
- .rv.sm .txt{left:22px;right:22px;top:26%;max-height:calc(74% - 44px)}
- .rv.sm .img{height:38%}
+ .rv.sm .txt{left:22px;right:22px;top:24%;max-height:calc(76% - 70px)}
 }
 
 .place .pin{fill:rgba(60,29,28,.82);stroke:var(--c);stroke-width:1.4;vector-effect:non-scaling-stroke;transition:fill .3s}
