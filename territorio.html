@@ -252,9 +252,9 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 .cu .hd{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap;margin-bottom:clamp(26px,3vw,40px)}
 .cu h2{font-size:clamp(34px,4.4vw,56px);max-width:12em}
 .cu .hd p{color:var(--mute);margin:0;max-width:26em!important}
-.cg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:250px;gap:16px}
+.cg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:250px;gap:16px;grid-auto-flow:dense}
 .cd{position:relative;perspective:1400px}
-.cd.w{grid-column:span 2}.cd.t{grid-row:span 2}
+.cd.w{grid-column:span 2}.cd.f4{grid-column:1/-1}.cd.f4 .fa .q{font-size:clamp(28px,3vw,42px);max-width:16em}.cd.t{grid-row:span 2}
 .cd>button{all:unset;display:block;width:100%;height:100%;cursor:pointer;border-radius:20px}
 .cd>button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .cd .in{position:relative;display:block;height:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
@@ -301,7 +301,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
  <a class="go" href="#curiosita">Scorri<i></i></a>
 </section>
 <section class="cu" id="curiosita" aria-labelledby="cu-t">
- <div class="hd"><div><p class="k">Curiosità d'Irpinia</p><h2 id="cu-t">Otto cose che non sai di questa terra</h2></div><p>Tocca una carta: dietro c'è la risposta, e il posto dove andare a vederla.</p></div>
+ <div class="hd"><div><p class="k">Curiosità d'Irpinia</p><h2 id="cu-t">Nove cose che non sai di questa terra</h2></div><p>Tocca una carta: dietro c'è la risposta, e il posto dove andare a vederla.</p></div>
  <ul class="cg" id="cg">
 <li class="cd t"><button type="button" aria-pressed="false"><span class="in">
  <span class="fa f" style="--c:#64383a;--fc:#fbf3ea"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34 L12 12 L20 22 L28 22 L36 12 L40 34 L24 44 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="19" cy="29" r="2" fill="currentColor"/><circle cx="29" cy="29" r="2" fill="currentColor"/></svg><span class="q">Che c&#x27;entra il lupo con l&#x27;Irpinia?</span><span class="tap"><span>Tocca per scoprirlo</span><span aria-hidden="true">&#8635;</span></span></span>
@@ -335,6 +335,10 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
  <span class="fa f" style="--c:#7f9bb0;--fc:#fbf3ea"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 V42 M8 15 L40 33 M8 33 L40 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span class="q">Si scia in Campania?</span><span class="tap"><span>Tocca per scoprirlo</span><span aria-hidden="true">&#8635;</span></span></span>
  <span class="fa r" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Lago%20laceno%20invernale%20-%20panoramio.jpg?width=1000')"><b>Sì, al Laceno</b><span class="a">Un altopiano a 1.050 metri sui Monti Picentini: piste d&#x27;inverno, faggete e tartufo nero di Bagnoli nel resto dell&#x27;anno.</span></span>
 </span></button><a class="cr" href="https://commons.wikimedia.org/wiki/File:Lago_laceno_invernale_-_panoramio.jpg" target="_blank" rel="noopener">Foto: Wikimedia Commons</a></li>
+ <li class="cd f4"><button type="button" aria-pressed="false"><span class="in">
+ <span class="fa f" style="--c:#8a6d3b;--fc:#fbf3ea"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 42 L20 6 M34 42 L28 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M23 10h2M22.5 18h3M22 27h4M21.5 36h5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span class="q">Quale strada patrimonio dell'UNESCO passa per l'Irpinia?</span><span class="tap"><span>Tocca per scoprirlo</span><span aria-hidden="true">&#8635;</span></span></span>
+ <span class="fa r" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Aeclanum%20(Ancient%20Roman%20Street).jpg?width=1600')"><b>La via Appia, la «regina delle strade»</b><span class="a">Da Roma a Brindisi, nel 2024 è diventata il sessantesimo sito UNESCO d'Italia. Ad Aeclanum, vicino a Mirabella Eclano, nel 2020 è riemerso il tratto più lungo e meglio conservato dell'Irpinia: si cammina ancora sulle pietre dei Romani.</span></span>
+</span></button><a class="cr" href="https://commons.wikimedia.org/wiki/File:Aeclanum_(Ancient_Roman_Street).jpg" target="_blank" rel="noopener">Foto: Wikimedia Commons</a></li>
  </ul>
  <nav class="cgo" aria-label="Continua a esplorare">
   <a href="#luoghi"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36s11-10.5 11-19a11 11 0 0 0-22 0c0 8.5 11 19 11 19z"/><circle cx="20" cy="17" r="4"/></svg><span><b>I luoghi da visitare</b><small>Borghi, castelli, abbazie sulla mappa</small></span><span class="ar" aria-hidden="true">&#8595;</span></a>
