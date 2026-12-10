@@ -236,7 +236,10 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 .terrpage:not(.rvopen) .nav:not(.solid):not(.open){background:transparent;box-shadow:none}
 .ih{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;background:#3a2526;isolation:isolate}
 .ih .bg{position:absolute;inset:0;z-index:-2;background:linear-gradient(160deg,#64383a,#2a1819) center/cover;animation:ihZ 14s ease-out both}
-.ih .bg::after{content:"";position:absolute;inset:0;background:url('https://commons.wikimedia.org/wiki/Special:FilePath/ALTA%20IRPINIA%20-%20panoramio.jpg?width=2000') center/cover}
+.ih .bg::after{content:"";position:absolute;inset:0;background:url('img/irpinia-apertura-oriz.jpg') 50% 55%/cover}
+@media(max-aspect-ratio:1/1){.ih .bg::after{background-image:url('img/irpinia-apertura-vert.jpg');background-position:50% 40%}}
+.ih .fv{display:none}@media(max-aspect-ratio:1/1){.ih .fv{display:block}}
+.ih .fcr{position:absolute;right:14px;bottom:10px;font-size:11px;color:#fbf3ea;opacity:.7;margin:0}
 .ih::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(30,18,19,.55),rgba(30,18,19,.18) 45%,rgba(30,18,19,.7))}
 @keyframes ihZ{from{transform:scale(1.14)}to{transform:scale(1)}}
 .ih .in{padding:100px max(7vw,22px) 120px}
@@ -299,6 +302,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
   <p class="sub">Ha montagne, boschi e vigne antiche. E un lupo nel nome.</p>
  </div>
  <a class="go" href="#curiosita">Scorri<i></i></a>
+ <p class="fcr fv">Da Montevergine verso Ospedaletto d'Alpinolo · foto Angelo Verderosa</p>
 </section>
 <section class="cu" id="curiosita" aria-labelledby="cu-t">
  <div class="hd"><div><p class="k">Curiosità d'Irpinia</p><h2 id="cu-t">Nove cose che non sai di questa terra</h2></div><p>Tocca una carta: dietro c'è la risposta, e il posto dove andare a vederla.</p></div>
